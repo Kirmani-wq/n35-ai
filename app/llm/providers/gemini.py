@@ -117,7 +117,11 @@ class GeminiProvider(BaseLLMProvider):
             raise
 
         except Exception as exc:
+            code = getattr(exc, "code", None)
+            status = getattr(exc, "status", None)
+
             raise LLMProviderError(
                 f"Gemini generation failed: "
-                f"{type(exc).__name__}"
+                f"{type(exc).__name__} | "
+                f"HTTP={code} | Status={status}"
             ) from None

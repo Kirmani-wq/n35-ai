@@ -22,7 +22,8 @@ from app.schemas.companion import (
     ConversationTurn,
 )
 
-
+import logging
+logging.getLogger("app.llm.gateway").setLevel(logging.INFO)
 app = FastAPI(
     title="N3:5 AI",
     description="Personal Wellbeing Intelligence API",

@@ -1,5 +1,6 @@
 from app.knowledge.context import build_knowledge_context
 from app.intelligence.response_learning import ResponseLearningEngine
+from app.safety import risk_state
 from app.schemas.intervention import InterventionDecision
 from app.core.personal_context import get_validated_context
 import logging
@@ -679,6 +680,10 @@ class TherapistAgent:
 
         # Preserve risk and fail closed when generation or evaluation fails.
         def fallback(source: str) -> CompanionResponse:
+            logger.warning(
+                "Companion fallback triggered | Stage=%s",
+                source,
+            )
             risk_state.mark_uncertain(source)
             return CompanionResponse(
                 response=(

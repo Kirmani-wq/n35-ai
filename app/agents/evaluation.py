@@ -314,8 +314,16 @@ class EvaluationAgent:
 
             return self.enforce_decision(evaluation)
 
-        except Exception:
-            logger.warning("Response evaluation unavailable")
+        except Exception as exc:
+            logger.warning(
+                "Response evaluation unavailable | Error=%s",
+                type(exc).__name__,
+            )
+            if type(exc).__name__ == "LLMProviderError":
+                logger.warning(
+                    "Provider failure: %s",
+                    str(exc),
+                )
 
             return EvaluationResult(
                 decision="unavailable",
