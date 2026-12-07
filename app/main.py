@@ -110,6 +110,20 @@ def health():
 )
 def companion(request: CompanionAPIRequest):
 
+    # Require explicit AI-processing consent.
+    if not request.ai_processing_allowed:
+        raise HTTPException(
+            status_code=403,
+            detail="AI processing consent is required.",
+        )
+
+    # Prevent unauthorised use of stored personal context.
+    if not request.memory_allowed or request.learning_paused:
+        request.personal_context = PersonalContext()
+
+    elif not request.insights_allowed:
+        request.personal_context.longitudinal_items = []
+
     if request.intervention_feedback:
         if not (
             os.getenv("N35_RESPONSE_LEARNING_ENABLED") == "true"
