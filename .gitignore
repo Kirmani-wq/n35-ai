@@ -1,0 +1,78 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+app/.env
+
+# Python virtual environments
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# IDE
+.vscode/
+
+# Operating system
+.DS_Store
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Logs and local files
+*.log
+.DS_Store
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Logs and local data
+*.log
+*.sqlite
+*.sqlite3
+*.db
+
+# Model weights and cache
+.cache/
+*.safetensors
+*.pt
+*.bin
+
+# macOS and IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Local backup files
+*.bak
+*.backup
+
+# Generated benchmark results
+benchmarks/*_results.json
+
+# Test coverage
+.coverage
+htmlcov/

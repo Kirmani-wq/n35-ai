@@ -1,0 +1,145 @@
+[
+  {
+    "source_id": "who_stress_2020",
+    "publisher": "WHO",
+    "title": "Doing What Matters in Times of Stress",
+    "year": 2020,
+    "url": "https://www.who.int/publications/i/item/9789240003927",
+    "categories": [
+      "stress",
+      "acceptance",
+      "emotional_regulation"
+    ],
+    "rights_status": "permission_required",
+    "review_status": "pending",
+    "retrieval_enabled": false
+  },
+  {
+    "source_id": "who_self_help_2026",
+    "publisher": "WHO",
+    "title": "Psychological Self-Help Interventions",
+    "year": 2026,
+    "url": "https://www.who.int/publications/i/item/9789240120785",
+    "categories": [
+      "self_help",
+      "behavioural_activation"
+    ],
+    "rights_status": "permission_required",
+    "review_status": "pending",
+    "retrieval_enabled": false
+  },
+  {
+    "source_id": "nhs_every_mind_matters",
+    "publisher": "NHS",
+    "title": "Every Mind Matters",
+    "url": "https://www.nhs.uk/every-mind-matters/",
+    "categories": [
+      "cbt",
+      "worry",
+      "wellbeing"
+    ],
+    "rights_status": "licence_review_required",
+    "review_status": "pending",
+    "retrieval_enabled": false
+  },
+  {
+    "source_id": "nice_cg113",
+    "publisher": "NICE",
+    "title": "Anxiety and Panic Disorder Guidelines",
+    "url": "https://www.nice.org.uk/guidance/cg113",
+    "categories": [
+      "anxiety",
+      "panic",
+      "clinical_boundaries"
+    ],
+    "rights_status": "permission_required",
+    "review_status": "pending",
+    "retrieval_enabled": false
+  },
+  {
+    "source_id": "samhsa_tip35",
+    "publisher": "SAMHSA",
+    "title": "Enhancing Motivation for Change",
+    "year": 2019,
+    "url": "https://www.ncbi.nlm.nih.gov/books/NBK571071/",
+    "categories": [
+      "motivational_interviewing",
+      "behaviour_change"
+    ],
+    "rights_status": "public_domain_with_exceptions",
+    "review_status": "pending",
+    "retrieval_enabled": false
+  },
+  {
+    "source_id": "who_responsible_ai_2026",
+    "publisher": "WHO",
+    "title": "Towards Responsible AI for Mental Health",
+    "year": 2026,
+    "url": "https://www.who.int/news/item/20-03-2026-towards-responsible-ai-for-mental-health-and-well-being--experts-chart-a-way-forward",
+    "categories": [
+      "ai_safety",
+      "ethics",
+      "governance"
+    ],
+    "rights_status": "permission_required",
+    "review_status": "pending",
+    "retrieval_enabled": false
+  },
+  {
+    "source_id": "n35_internal_policy",
+    "publisher": "N3:5",
+    "title": "Internal Conversation Policy",
+    "year": 2026,
+    "url": "internal://n35/conversation-policy/v1",
+    "categories": [
+      "conversational_intelligence",
+      "safety"
+    ],
+    "rights_status": "licence_review_required",
+    "review_status": "pending",
+    "retrieval_enabled": false
+  },
+  {
+    "source_id": "nimh_stress",
+    "publisher": "NIMH",
+    "title": "I'm So Stressed Out! Fact Sheet",
+    "url": "https://www.nimh.nih.gov/health/publications/so-stressed-out-fact-sheet",
+    "categories": [
+      "stress",
+      "coping",
+      "anxiety"
+    ],
+    "rights_status": "licence_review_required",
+    "review_status": "pending",
+    "retrieval_enabled": false
+  },
+  {
+    "source_id": "va_mindful_awareness",
+    "publisher": "US Department of Veterans Affairs",
+    "title": "Mindful Awareness",
+    "url": "https://www.va.gov/WHOLEHEALTHLIBRARY/self-care/mindful-awareness.asp",
+    "categories": [
+      "mindfulness",
+      "emotional_regulation"
+    ],
+    "rights_status": "licence_review_required",
+    "review_status": "pending",
+    "retrieval_enabled": false
+  },
+  {
+    "source_id": "openstax_psychology_first_edition",
+    "publisher": "OpenStax",
+    "title": "Psychology - First Edition",
+    "url": "https://openstax.org/books/psychology/pages/preface",
+    "categories": [
+      "psychology",
+      "emotion",
+      "stress",
+      "motivation",
+      "behaviour"
+    ],
+    "rights_status": "licence_review_required",
+    "review_status": "pending",
+    "retrieval_enabled": false
+  }
+]

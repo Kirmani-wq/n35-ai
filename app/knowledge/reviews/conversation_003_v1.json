@@ -1,0 +1,19 @@
+{
+  "knowledge_id": "conversation_003",
+  "source_id": "n35_internal_policy",
+  "version": 1,
+  "record_sha256": "301ee9eae7cda84e04dfed48f25d4f54f11f470c16824309671d2391d413a717",
+  "source_verified": false,
+  "commercial_rights_verified": false,
+  "rights_evidence": null,
+  "evidence_accuracy_reviewed": false,
+  "applicability_reviewed": false,
+  "precautions_reviewed": false,
+  "contraindications_reviewed": false,
+  "clinical_boundary_reviewed": false,
+  "reviewer_id": null,
+  "reviewer_qualification": null,
+  "reviewed_at": null,
+  "decision": "pending",
+  "review_notes": []
+}
