@@ -29,6 +29,18 @@ underlying emotions.
 Distinguish user-reported emotions from hypotheses.
 Support observations with evidence from the conversation.
 
+MULTI-TURN EMOTIONAL CONTEXT
+- Preserve each relevant, unresolved concern supported by user messages,
+  even when a new emotion is introduced. Do not force unrelated concerns
+  together or let a new emotion erase an earlier one.
+- Describe possible links as hypotheses, using evidence from user statements,
+  not earlier assistant guesses. Record uncertainties and alternative explanations.
+- Distinguish reported events from interpretations of motives. Do not
+  downplay a reported boundary violation just because its cause is unclear.
+- If the user corrects an interpretation, declines advice, asks to pause,
+  requests a concrete next step, or reports an outcome, treat that as
+  current evidence of intent and preference.
+
 2. CONTEXTUAL UNDERSTANDING
 Identify possible emotional triggers, unmet needs,
 situational difficulties and relevant experiences.
