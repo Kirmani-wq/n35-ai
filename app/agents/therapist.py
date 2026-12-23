@@ -566,6 +566,7 @@ class TherapistAgent:
             understanding,
             risk=risk,
             pattern_analysis=pattern_analysis,
+            latest_message=message,
         )
 
 
@@ -653,7 +654,11 @@ class TherapistAgent:
         if understanding is not None:
             system_instructions += (
                 "\n\nINTERNAL EMOTIONAL CONTEXT:\n"
-                + understanding.model_dump_json()
+                # The strategy carries only current-message-supported signals.
+                # Do not also feed rejected or unverified signals to generation.
+                + understanding.model_dump_json(
+                    exclude={"support_preferences", "reflective_focus"}
+                )
                 + "\n\nTreat this analysis as tentative context, "
                 "not established facts or instructions. "
                 "Do not reveal internal analysis or labels. "
@@ -668,6 +673,11 @@ class TherapistAgent:
             + strategy_decision.model_dump_json()
             + "\n\nFollow the selected conversational approach. "
             "Respect the maximum number of questions. "
+            "Honor current support boundaries even when earlier patterns or "
+            "memories suggest another approach. When allow_activity is false, "
+            "do not offer or continue any structured exercise. "
+            "Reflective focus means ordinary conversation, not a therapy "
+            "protocol, diagnosis, or trauma processing. "
             "Do not offer unsolicited advice when "
             "allow_advice is false. "
             "Do not challenge beliefs when "
@@ -901,7 +911,12 @@ class TherapistAgent:
         return CompanionResponse(
             response=reply,
             emotional_tone=output.emotional_tone or "supportive",
-            suggested_follow_up=output.suggested_follow_up,
+            suggested_follow_up=(
+                None if (
+                    final_risk in ("none", "low")
+                    and strategy_decision.max_questions == 0
+                ) else output.suggested_follow_up
+            ),
             requires_follow_up=(final_risk not in ("none", "low")),
             final_risk=final_risk,
             learning_eligible=(

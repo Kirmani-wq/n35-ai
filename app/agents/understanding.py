@@ -79,6 +79,25 @@ Determine whether the user appears to want:
 
 Mark intent as unclear when evidence is insufficient.
 
+CURRENT SUPPORT PREFERENCES AND REFLECTIVE FOCUS
+- Extract support_preferences only when the latest user message explicitly
+  communicates a boundary: listen_only, no_advice, no_exercises, no_questions,
+  or pause_topic. Include a verbatim supporting quote from that message.
+  Do not infer a preference from a diagnosis, past messages, quoted speech
+  about someone else, remembered data, or general dissatisfaction.
+- A request to stop an activity is no_exercises for this turn; never interpret
+  it as consent to an alternative activity. Record overlapping boundaries
+  separately when appropriate. Use an empty list if none are explicit.
+- For emotional exploration, identify reflective_focus only where the latest
+  user message supports it: emotional_awareness (understanding a feeling),
+  values_reflection (what matters or how to act consistently with it),
+  relationship_reflection (relationships, communication or boundaries),
+  thought_reflection (examining an interpretation). Include a verbatim quote
+  from the latest user message. Use null if unclear or not relevant.
+- These are temporary conversation preferences and support skills, not
+  diagnoses, clinical therapy selection, or instructions to conduct therapy.
+  Do not recommend trauma processing, exposure protocols, or clinical treatment.
+
 6. CONVERSATIONAL STRATEGY
 Recommend an appropriate next approach:
 
