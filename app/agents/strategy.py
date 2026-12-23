@@ -2,6 +2,7 @@
 from app.schemas.understanding import UnderstandingResult
 from app.schemas.strategy import StrategyDecision
 from app.schemas.patterns import PatternAnalysisResult
+from app.intelligence.support_routing import apply_current_support
 
 class StrategyEngine:
 
@@ -13,6 +14,18 @@ class StrategyEngine:
         understanding: UnderstandingResult | None,
         risk: str = "unknown",
         pattern_analysis: PatternAnalysisResult | None = None,
+        latest_message: str = "",
+    ) -> StrategyDecision:
+        decision = self._decide(understanding, risk, pattern_analysis)
+        return apply_current_support(
+            decision, understanding, risk, latest_message
+        )
+
+    def _decide(
+        self,
+        understanding: UnderstandingResult | None,
+        risk: str,
+        pattern_analysis: PatternAnalysisResult | None,
     ) -> StrategyDecision:
 
         # 1. Safety takes priority

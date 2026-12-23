@@ -1,6 +1,7 @@
 
 from typing import Literal
 from pydantic import BaseModel, Field
+from app.schemas.support import PreferenceObservation, FocusObservation
 
 
 class EmotionalObservation(BaseModel):
@@ -83,6 +84,11 @@ class UnderstandingResult(BaseModel):
         "practical_support",
         "encourage_human_support"
     ] = "listen"
+
+    support_preferences: list[PreferenceObservation] = Field(
+        default_factory=list, max_length=5
+    )
+    reflective_focus: FocusObservation | None = None
 
     uncertainties: list[str] = Field(
         default_factory=list

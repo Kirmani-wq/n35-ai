@@ -1,6 +1,7 @@
 
 from typing import Literal
 from pydantic import BaseModel, Field
+from app.schemas.support import ReflectiveFocus, SupportPreference
 
 
 class StrategyDecision(BaseModel):
@@ -34,6 +35,11 @@ class StrategyDecision(BaseModel):
     allow_challenge: bool = False
 
     allow_advice: bool = False
+
+    # Internal decision fields; never a therapy assignment or user-facing label.
+    allow_activity: bool = True
+    support_preferences: list[SupportPreference] = Field(default_factory=list)
+    reflective_focus: ReflectiveFocus | None = None
 
     max_questions: int = Field(
         default=1,

@@ -38,7 +38,7 @@ class InterventionAgent:
             )
 
         # 2. Respect the user's decision
-        if user_declined:
+        if user_declined or not strategy.allow_activity:
             return InterventionDecision(
                 action="none",
                 reason="The user declined an intervention.",

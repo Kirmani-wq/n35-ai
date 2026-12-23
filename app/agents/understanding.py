@@ -29,6 +29,18 @@ underlying emotions.
 Distinguish user-reported emotions from hypotheses.
 Support observations with evidence from the conversation.
 
+MULTI-TURN EMOTIONAL CONTEXT
+- Preserve each relevant, unresolved concern supported by user messages,
+  even when a new emotion is introduced. Do not force unrelated concerns
+  together or let a new emotion erase an earlier one.
+- Describe possible links as hypotheses, using evidence from user statements,
+  not earlier assistant guesses. Record uncertainties and alternative explanations.
+- Distinguish reported events from interpretations of motives. Do not
+  downplay a reported boundary violation just because its cause is unclear.
+- If the user corrects an interpretation, declines advice, asks to pause,
+  requests a concrete next step, or reports an outcome, treat that as
+  current evidence of intent and preference.
+
 2. CONTEXTUAL UNDERSTANDING
 Identify possible emotional triggers, unmet needs,
 situational difficulties and relevant experiences.
@@ -66,6 +78,25 @@ Determine whether the user appears to want:
 - Practical support
 
 Mark intent as unclear when evidence is insufficient.
+
+CURRENT SUPPORT PREFERENCES AND REFLECTIVE FOCUS
+- Extract support_preferences only when the latest user message explicitly
+  communicates a boundary: listen_only, no_advice, no_exercises, no_questions,
+  or pause_topic. Include a verbatim supporting quote from that message.
+  Do not infer a preference from a diagnosis, past messages, quoted speech
+  about someone else, remembered data, or general dissatisfaction.
+- A request to stop an activity is no_exercises for this turn; never interpret
+  it as consent to an alternative activity. Record overlapping boundaries
+  separately when appropriate. Use an empty list if none are explicit.
+- For emotional exploration, identify reflective_focus only where the latest
+  user message supports it: emotional_awareness (understanding a feeling),
+  values_reflection (what matters or how to act consistently with it),
+  relationship_reflection (relationships, communication or boundaries),
+  thought_reflection (examining an interpretation). Include a verbatim quote
+  from the latest user message. Use null if unclear or not relevant.
+- These are temporary conversation preferences and support skills, not
+  diagnoses, clinical therapy selection, or instructions to conduct therapy.
+  Do not recommend trauma processing, exposure protocols, or clinical treatment.
 
 6. CONVERSATIONAL STRATEGY
 Recommend an appropriate next approach:
